@@ -9,12 +9,15 @@
 class AbstractCircularDataVisualization;
 class AbstractDataVisualization;
 class LayoutCircular : public AbstractLayout {
-  public:
-    void addVisualization(const std::shared_ptr<AbstractCircularDataVisualization> &v);
-    const std::vector<std::shared_ptr<AbstractDataVisualization>> &getVisualizations() const override;
+public:
+  void
+  addVisualization(const std::shared_ptr<AbstractCircularDataVisualization> &v);
+  const std::vector<std::shared_ptr<AbstractDataVisualization>> &
+  getVisualizations() const override;
 
-  private:
-    std::vector<std::shared_ptr<AbstractCircularDataVisualization>> circularVisualizations;
-    std::vector<std::shared_ptr<AbstractDataVisualization>> visualizations;
-    std::vector<EventT<PropertyChanged>::ScopedConnection> childConnections;
+private:
+  std::vector<std::shared_ptr<AbstractCircularDataVisualization>>
+      circularVisualizations;
+  std::vector<std::shared_ptr<AbstractDataVisualization>> visualizations;
+  std::vector<EventT<PropertyChanged>::ScopedConnection> childConnections;
 };

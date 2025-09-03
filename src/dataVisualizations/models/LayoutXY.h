@@ -9,13 +9,14 @@
 class AbstractXYDataVisualization;
 class AbstractDataVisualization;
 class LayoutXY : public AbstractLayout {
-  public:
-    void addVisualization(const std::shared_ptr<AbstractXYDataVisualization> &v);
-    const std::vector<std::shared_ptr<AbstractDataVisualization>> &getVisualizations() const override;
+public:
+  void addVisualization(const std::shared_ptr<AbstractXYDataVisualization> &v);
+  const std::vector<std::shared_ptr<AbstractDataVisualization>> &
+  getVisualizations() const override;
 
-  private:
-    std::vector<std::shared_ptr<AbstractXYDataVisualization>> xyVisualizations;
-    std::vector<std::shared_ptr<AbstractDataVisualization>> visualizations;
-    // Maintain connections per child to handle lifetime and prevent duplicates.
-    std::vector<EventT<PropertyChanged>::ScopedConnection> childConnections;
+private:
+  std::vector<std::shared_ptr<AbstractXYDataVisualization>> xyVisualizations;
+  std::vector<std::shared_ptr<AbstractDataVisualization>> visualizations;
+  // Maintain connections per child to handle lifetime and prevent duplicates.
+  std::vector<EventT<PropertyChanged>::ScopedConnection> childConnections;
 };

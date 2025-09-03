@@ -15,10 +15,12 @@
 class AbstractDataVisualization;
 class AbstractDataVisualizationRenderer;
 class DataVisualizationRendererFactory {
-  public:
-    virtual ~DataVisualizationRendererFactory() = default;
+public:
+  virtual ~DataVisualizationRendererFactory() = default;
 
-    // Create an appropriate renderer for the provided model instance.
-    // The caller owns the returned unique_ptr. Implementations may throw on unsupported types.
-    virtual std::unique_ptr<AbstractDataVisualizationRenderer> createRenderer(std::shared_ptr<AbstractDataVisualization> model) const = 0;
+  // Create an appropriate renderer for the provided model instance.
+  // The caller owns the returned unique_ptr. Implementations may throw on
+  // unsupported types.
+  virtual std::unique_ptr<AbstractDataVisualizationRenderer>
+  createRenderer(std::shared_ptr<AbstractDataVisualization> model) const = 0;
 };

@@ -9,8 +9,9 @@
 
 class AbstractDataVisualization;
 class AbstractLayout : public AbstractModel {
-  public:
-    ~AbstractLayout() override = default;
-    const char *modelType() const noexcept override { return "AbstractLayout"; }
-    virtual const std::vector<std::shared_ptr<AbstractDataVisualization>> &getVisualizations() const = 0;
+public:
+  ~AbstractLayout() override = default;
+  const char *modelType() const noexcept override { return "AbstractLayout"; }
+  virtual const std::vector<std::shared_ptr<AbstractDataVisualization>> &
+  getVisualizations() const = 0;
 };

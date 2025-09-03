@@ -3,7 +3,9 @@
 #pragma once
 #include "AbstractModel.h"
 class AbstractDataVisualization : public AbstractModel {
-  public:
-    ~AbstractDataVisualization() override = default;
-    const char *modelType() const noexcept override { return "AbstractDataVisualization"; }
+public:
+  ~AbstractDataVisualization() override = default;
+  const char *modelType() const noexcept override {
+    return "AbstractDataVisualization";
+  }
 };

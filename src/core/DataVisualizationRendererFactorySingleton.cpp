@@ -8,19 +8,29 @@
 // Default to the first renderer factory family at startup.
 #include "DataVisualizationRendererFactory1.h"
 
-DataVisualizationRendererFactorySingleton &DataVisualizationRendererFactorySingleton::getInstance() {
-    static DataVisualizationRendererFactorySingleton instance;
-    return instance;
+DataVisualizationRendererFactorySingleton &
+DataVisualizationRendererFactorySingleton::getInstance() {
+  static DataVisualizationRendererFactorySingleton instance;
+  return instance;
 }
 
-void DataVisualizationRendererFactorySingleton::setFactory(std::unique_ptr<DataVisualizationRendererFactory> factoryPtr) {
-    impl->factory = std::move(factoryPtr);
+void DataVisualizationRendererFactorySingleton::setFactory(
+    std::unique_ptr<DataVisualizationRendererFactory> factoryPtr) {
+  impl->factory = std::move(factoryPtr);
 }
 
-const DataVisualizationRendererFactory &DataVisualizationRendererFactorySingleton::getFactory() const { return *impl->factory; }
+const DataVisualizationRendererFactory &
+DataVisualizationRendererFactorySingleton::getFactory() const {
+  return *impl->factory;
+}
 
-DataVisualizationRendererFactorySingleton::DataVisualizationRendererFactorySingleton() : impl(std::make_unique<Impl>()) {}
+DataVisualizationRendererFactorySingleton::
+    DataVisualizationRendererFactorySingleton()
+    : impl(std::make_unique<Impl>()) {}
 
-DataVisualizationRendererFactorySingleton::~DataVisualizationRendererFactorySingleton() = default;
+DataVisualizationRendererFactorySingleton::
+    ~DataVisualizationRendererFactorySingleton() = default;
 
-DataVisualizationRendererFactorySingleton::Impl::Impl() { factory = std::make_unique<DataVisualizationRendererFactory1>(); }
+DataVisualizationRendererFactorySingleton::Impl::Impl() {
+  factory = std::make_unique<DataVisualizationRendererFactory1>();
+}

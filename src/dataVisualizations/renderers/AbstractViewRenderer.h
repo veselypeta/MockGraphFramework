@@ -4,9 +4,9 @@
 #pragma once
 
 class AbstractViewRenderer {
-  public:
-    virtual ~AbstractViewRenderer() = default;
-    // Entry point to render the view. Implementations should be exception-safe
-    // at their call sites and can log/report issues as appropriate.
-    virtual void render() const = 0;
+public:
+  virtual ~AbstractViewRenderer() = default;
+  // Entry point to render the view. Implementations should be exception-safe
+  // at their call sites and can log/report issues as appropriate.
+  virtual void render() const = 0;
 };

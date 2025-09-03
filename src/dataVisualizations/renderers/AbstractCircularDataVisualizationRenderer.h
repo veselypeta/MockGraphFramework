@@ -2,7 +2,8 @@
 #pragma once
 #include "AbstractDataVisualizationRenderer.h"
 
-class AbstractCircularDataVisualizationRenderer : public AbstractDataVisualizationRenderer {
-  public:
-    virtual ~AbstractCircularDataVisualizationRenderer() = default;
+class AbstractCircularDataVisualizationRenderer
+    : public AbstractDataVisualizationRenderer {
+public:
+  virtual ~AbstractCircularDataVisualizationRenderer() = default;
 };

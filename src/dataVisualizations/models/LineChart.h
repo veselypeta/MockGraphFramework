@@ -7,9 +7,9 @@
 #include "AbstractXYDataVisualization.h"
 #include "DataRole.h"
 class LineChart : public AbstractXYDataVisualization {
-  public:
-    LineChart();
-    const char *modelType() const noexcept override { return "LineChart"; }
-    DataRole category;
-    DataRole response;
+public:
+  LineChart();
+  const char *modelType() const noexcept override { return "LineChart"; }
+  DataRole category;
+  DataRole response;
 };

@@ -7,9 +7,9 @@
 #include "AbstractCircularDataVisualization.h"
 #include "DataRole.h"
 class PieChart : public AbstractCircularDataVisualization {
-  public:
-    PieChart();
-    const char *modelType() const noexcept override { return "PieChart"; }
-    DataRole category;
-    DataRole response;
+public:
+  PieChart();
+  const char *modelType() const noexcept override { return "PieChart"; }
+  DataRole category;
+  DataRole response;
 };

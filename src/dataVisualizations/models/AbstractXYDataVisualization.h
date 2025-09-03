@@ -3,6 +3,8 @@
 #pragma once
 #include "AbstractDataVisualization.h"
 class AbstractXYDataVisualization : public AbstractDataVisualization {
-  public:
-    const char *modelType() const noexcept override { return "AbstractXYDataVisualization"; }
+public:
+  const char *modelType() const noexcept override {
+    return "AbstractXYDataVisualization";
+  }
 };

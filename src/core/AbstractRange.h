@@ -11,8 +11,8 @@
 #include <memory>
 
 class AbstractRange {
-  public:
-    virtual ~AbstractRange() = default;
-    virtual void reset() = 0;
-    virtual std::shared_ptr<AbstractRange> clone() const = 0;
+public:
+  virtual ~AbstractRange() = default;
+  virtual void reset() = 0;
+  virtual std::shared_ptr<AbstractRange> clone() const = 0;
 };

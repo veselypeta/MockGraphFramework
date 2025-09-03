@@ -8,19 +8,22 @@
 #include "PropertyChanged.h"
 
 void Graph::setLayout(std::shared_ptr<AbstractLayout> l) {
-    layout = std::move(l);
-    // Reset previous connection; replace with a scoped one for the new layout.
-    layoutConnection.disconnect();
-    if (layout) {
-        // Listen to layout changes and bubble them as Graph changes with cause chain preserved.
-        layoutConnection = layout->onChanged.connectScoped([this](const PropertyChanged &evt) {
-            PropertyChanged bubble{"Graph", "layout", std::make_shared<PropertyChanged>(evt)};
-            onChanged.fire(bubble);
+  layout = std::move(l);
+  // Reset previous connection; replace with a scoped one for the new layout.
+  layoutConnection.disconnect();
+  if (layout) {
+    // Listen to layout changes and bubble them as Graph changes with cause
+    // chain preserved.
+    layoutConnection =
+        layout->onChanged.connectScoped([this](const PropertyChanged &evt) {
+          PropertyChanged bubble{"Graph", "layout",
+                                 std::make_shared<PropertyChanged>(evt)};
+          onChanged.fire(bubble);
         });
-    }
-    // Fire that our layout property changed.
-    PropertyChanged changed{"Graph", "layout", nullptr};
-    onChanged.fire(changed);
+  }
+  // Fire that our layout property changed.
+  PropertyChanged changed{"Graph", "layout", nullptr};
+  onChanged.fire(changed);
 }
 std::shared_ptr<AbstractLayout> Graph::getLayout() const { return layout; }
 

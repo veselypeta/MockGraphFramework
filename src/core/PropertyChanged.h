@@ -9,7 +9,7 @@
 // - cause: pointer to the previous PropertyChanged in the bubble chain (e.g., DataRole "name")
 //   The chain enables consumers to determine the root cause of a change by following cause links.
 struct PropertyChanged {
-    std::string sourceType;
-    std::string propertyName;
-    std::shared_ptr<PropertyChanged> cause; // may be null
+  std::string sourceType;
+  std::string propertyName;
+  std::shared_ptr<PropertyChanged> cause; // may be null
 };

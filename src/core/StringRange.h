@@ -19,17 +19,17 @@
 class ColumnData; // fwd
 
 class StringRange : public AbstractRange {
-  public:
-    StringRange();
-    void reset() override;
-    std::shared_ptr<AbstractRange> clone() const override;
-    void mergeValue(const std::string &v);
-    void mergeRange(const std::vector<std::string> &vs);
-    void mergeRange(const StringRange &other);
-    void mergeRange(const ColumnData &column);
-    size_t size() const;
-    std::vector<std::string> getValues() const;
+public:
+  StringRange();
+  void reset() override;
+  std::shared_ptr<AbstractRange> clone() const override;
+  void mergeValue(const std::string &v);
+  void mergeRange(const std::vector<std::string> &vs);
+  void mergeRange(const StringRange &other);
+  void mergeRange(const ColumnData &column);
+  size_t size() const;
+  std::vector<std::string> getValues() const;
 
-  private:
-    std::unordered_set<std::string> values;
+private:
+  std::unordered_set<std::string> values;
 };

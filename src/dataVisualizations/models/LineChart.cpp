@@ -5,12 +5,12 @@
 #include "PropertyChanged.h"
 
 LineChart::LineChart() {
-    category.onChanged.connect([this](const PropertyChanged &evt) {
-        auto cause = std::make_shared<PropertyChanged>(evt);
-        notifyPropertyChanged("category", cause);
-    });
-    response.onChanged.connect([this](const PropertyChanged &evt) {
-        auto cause = std::make_shared<PropertyChanged>(evt);
-        notifyPropertyChanged("response", cause);
-    });
+  category.onChanged.connect([this](const PropertyChanged &evt) {
+    auto cause = std::make_shared<PropertyChanged>(evt);
+    notifyPropertyChanged("category", cause);
+  });
+  response.onChanged.connect([this](const PropertyChanged &evt) {
+    auto cause = std::make_shared<PropertyChanged>(evt);
+    notifyPropertyChanged("response", cause);
+  });
 }

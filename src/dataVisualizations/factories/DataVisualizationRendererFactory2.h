@@ -14,7 +14,9 @@
 #include "LineChartRenderer.h"
 #include "PieChartRenderer.h"
 #include "ScatterPlotRenderer.h"
-class DataVisualizationRendererFactory2 : public DataVisualizationRendererFactory {
-  public:
-    std::unique_ptr<AbstractDataVisualizationRenderer> createRenderer(std::shared_ptr<AbstractDataVisualization> model) const override;
+class DataVisualizationRendererFactory2
+    : public DataVisualizationRendererFactory {
+public:
+  std::unique_ptr<AbstractDataVisualizationRenderer> createRenderer(
+      std::shared_ptr<AbstractDataVisualization> model) const override;
 };

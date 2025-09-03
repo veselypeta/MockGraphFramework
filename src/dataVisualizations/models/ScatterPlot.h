@@ -7,9 +7,9 @@
 #include "AbstractXYDataVisualization.h"
 #include "DataRole.h"
 class ScatterPlot : public AbstractXYDataVisualization {
-  public:
-    ScatterPlot();
-    const char *modelType() const noexcept override { return "ScatterPlot"; }
-    DataRole x;
-    DataRole y;
+public:
+  ScatterPlot();
+  const char *modelType() const noexcept override { return "ScatterPlot"; }
+  DataRole x;
+  DataRole y;
 };

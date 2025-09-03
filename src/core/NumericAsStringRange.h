@@ -14,12 +14,12 @@
 class ColumnData; // fwd
 
 class NumericAsStringRange : public StringRange {
-  public:
-    NumericAsStringRange() = default;
-    std::shared_ptr<AbstractRange> clone() const override;
-    void mergeRange(const ColumnData &column);
-    void mergeValue(double value);
+public:
+  NumericAsStringRange() = default;
+  std::shared_ptr<AbstractRange> clone() const override;
+  void mergeRange(const ColumnData &column);
+  void mergeValue(double value);
 
-  private:
-    static std::string canonicalize(double v);
+private:
+  static std::string canonicalize(double v);
 };

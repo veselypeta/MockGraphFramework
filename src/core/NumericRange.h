@@ -21,25 +21,25 @@
 class ColumnData; // fwd
 
 class NumericRange : public AbstractRange {
-  public:
-    // Construct an empty range; call merge*() or set overrides to define bounds.
-    NumericRange();
-    std::shared_ptr<AbstractRange> clone() const override;
-    void reset() override;
-    void setMinOverride(double value);
-    void setMaxOverride(double value);
-    void mergeValue(double value);
-    void mergeRange(const NumericRange &other);
-    void mergeRange(const ColumnData &column);
-    std::pair<double, double> getRange() const;
-    double getMin() const;
-    double getMax() const;
+public:
+  // Construct an empty range; call merge*() or set overrides to define bounds.
+  NumericRange();
+  std::shared_ptr<AbstractRange> clone() const override;
+  void reset() override;
+  void setMinOverride(double value);
+  void setMaxOverride(double value);
+  void mergeValue(double value);
+  void mergeRange(const NumericRange &other);
+  void mergeRange(const ColumnData &column);
+  std::pair<double, double> getRange() const;
+  double getMin() const;
+  double getMax() const;
 
-  private:
-    std::pair<std::optional<double>, std::optional<double>> safeRange() const;
-    std::optional<double> minOverride;
-    std::optional<double> maxOverride;
-    double minValue;
-    double maxValue;
-    bool isEmpty;
+private:
+  std::pair<std::optional<double>, std::optional<double>> safeRange() const;
+  std::optional<double> minOverride;
+  std::optional<double> maxOverride;
+  double minValue;
+  double maxValue;
+  bool isEmpty;
 };

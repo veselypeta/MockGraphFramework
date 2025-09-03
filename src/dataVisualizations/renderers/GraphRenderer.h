@@ -6,12 +6,12 @@
 
 class Graph;
 class GraphRenderer : public AbstractViewRenderer {
-  public:
-    // Construct with graph model.
-    explicit GraphRenderer(std::shared_ptr<Graph> g);
-    // Render the graph via an appropriate layout renderer.
-    void render() const override;
+public:
+  // Construct with graph model.
+  explicit GraphRenderer(std::shared_ptr<Graph> g);
+  // Render the graph via an appropriate layout renderer.
+  void render() const override;
 
-  private:
-    std::shared_ptr<Graph> graph;
+private:
+  std::shared_ptr<Graph> graph;
 };
